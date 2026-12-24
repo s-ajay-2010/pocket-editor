@@ -41,6 +41,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.regex.PatternSyntaxException
@@ -58,7 +60,7 @@ class MainActivity : AppCompatActivity() {
     /** Counts edits, so that work finishing in the background can tell whether it is stale. */
     private var revision = 0
     private var draftRevision = -1
-    private var busy = false
+    private val fileWork = Mutex()
     private var loading = false
 
     private var analysis: Job? = null
@@ -227,9 +229,9 @@ class MainActivity : AppCompatActivity() {
         val text = editor.text.toString()
         val saving = revision
         val format = document.format
+        val then = afterSave
+        afterSave = null
         work {
-            val then = afterSave
-            afterSave = null
             try {
                 val (name, encoded) = withContext(Dispatchers.IO) {
                     val encoded = TextFile.encode(text, format)
@@ -244,7 +246,8 @@ class MainActivity : AppCompatActivity() {
                 analyse(0)
                 withContext(Dispatchers.IO) { storage.remember(uri, name) }
                 message(getString(if (encoded.format.charset == format.charset) R.string.saved else R.string.saved_as_utf8))
-                then?.invoke()
+                // Anything typed during the save would be lost by moving on.
+                if (revision == saving) then?.invoke()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -253,17 +256,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** One file operation at a time, with a progress bar. */
+    /** Runs file operations one after another, with a progress bar. */
     private fun work(block: suspend () -> Unit) {
-        if (busy) return
-        busy = true
-        ui.progress.isVisible = true
         lifecycleScope.launch {
-            try {
-                block()
-            } finally {
-                busy = false
-                ui.progress.isVisible = false
+            fileWork.withLock {
+                ui.progress.isVisible = true
+                try {
+                    block()
+                } finally {
+                    ui.progress.isVisible = false
+                }
             }
         }
     }
@@ -304,7 +306,7 @@ class MainActivity : AppCompatActivity() {
         refreshTitle()
     }
 
-    private class Analysis(val tokens: Tokens, val error: JsonException?)
+    private class Analysis(val language: Language, val tokens: Tokens, val error: JsonException?)
 
     /** Recolours and revalidates off the main thread once typing pauses. */
     private fun analyse(wait: Long) {
@@ -312,15 +314,22 @@ class MainActivity : AppCompatActivity() {
         analysis = lifecycleScope.launch {
             delay(wait)
             val text = editor.text.toString()
-            val lang = language
             val at = revision
+            // JSON pasted into a new document is recognised, and stays JSON while it is edited.
+            val guess = language == Language.PLAIN && document.uri == null && !languageChosen
+            val current = language
             val result = withContext(Dispatchers.Default) {
-                Analysis(Highlighter.tokenize(text, lang), if (lang == Language.JSON) Json.validate(text) else null)
+                val lang = if (guess) Language.detect("", text) else current
+                Analysis(lang, Highlighter.tokenize(text, lang), if (lang == Language.JSON) Json.validate(text) else null)
             }
             if (at != revision) return@launch
+            if (language != result.language) {
+                language = result.language
+                refreshTitle()
+            }
             editor.applyTokens(result.tokens)
             jsonError = result.error.takeIf { text.isNotBlank() }
-            showStatus(lang == Language.JSON && text.isNotBlank())
+            showStatus(language == Language.JSON && text.isNotBlank())
         }
     }
 

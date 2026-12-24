@@ -40,6 +40,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { viewBinding = true }
+    testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
 dependencies {
@@ -50,4 +51,6 @@ dependencies {
     implementation(libs.recyclerview)
     implementation(libs.lifecycle.runtime)
     implementation(libs.coroutines.android)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

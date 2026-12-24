@@ -16,6 +16,6 @@ These APKs are signed with the debug key in this repo, so they are for personal 
 
 ## Build locally
 
-With the Android SDK and JDK 17: `./gradlew :core:test :app:assembleDebug`
+With the Android SDK and JDK 17: `./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug`
 
 `core/` is plain Kotlin with the logic and tests; `app/` is the Android UI.
