@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/undo" android:icon="@drawable/ic_undo" android:title="@string/undo" app:showAsAction="always" />
+    <item android:id="@+id/redo" android:icon="@drawable/ic_redo" android:title="@string/redo" app:showAsAction="always" />
+    <item android:id="@+id/save" android:icon="@drawable/ic_save" android:title="@string/save" app:showAsAction="always" />
+    <item android:id="@+id/new_file" android:title="@string/new_file" app:showAsAction="never" />
+    <item android:id="@+id/open" android:title="@string/open" app:showAsAction="never" />
+    <item android:id="@+id/recent" android:title="@string/recent" app:showAsAction="never" />
+    <item android:id="@+id/save_as" android:title="@string/save_as" app:showAsAction="never" />
+    <item android:id="@+id/find" android:title="@string/find" app:showAsAction="never" />
+    <item android:id="@+id/go_to_line" android:title="@string/go_to_line" app:showAsAction="never" />
+    <item android:id="@+id/json_menu" android:title="@string/json" app:showAsAction="never">
+        <menu>
+            <item android:id="@+id/json_tree" android:title="@string/json_tree" />
+            <item android:id="@+id/json_format" android:title="@string/json_format" />
+            <item android:id="@+id/json_sort" android:title="@string/json_sort" />
+            <item android:id="@+id/json_minify" android:title="@string/json_minify" />
+        </menu>
+    </item>
+    <item android:id="@+id/view_menu" android:title="@string/view" app:showAsAction="never">
+        <menu>
+            <item android:id="@+id/word_wrap" android:checkable="true" android:title="@string/word_wrap" />
+            <item android:id="@+id/indent_four" android:checkable="true" android:title="@string/indent_four" />
+            <item android:id="@+id/text_larger" android:title="@string/text_larger" />
+            <item android:id="@+id/text_smaller" android:title="@string/text_smaller" />
+        </menu>
+    </item>
+    <item android:id="@+id/language" android:title="@string/language" app:showAsAction="never" />
+    <item android:id="@+id/share" android:title="@string/share" app:showAsAction="never" />
+</menu>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#6FD6BC</color>
+    <color name="on_brand">#00382C</color>
+    <color name="paper">#121715</color>
+    <color name="bar">#1D2421</color>
+    <color name="ink">#E1E8E4</color>
+    <color name="ink_muted">#96A59F</color>
+    <color name="error">#F2A9A2</color>
+    <color name="match">#66E0A800</color>
+    <color name="syntax_key">#86BDF7</color>
+    <color name="syntax_string">#A5D68A</color>
+    <color name="syntax_number">#F5AE78</color>
+    <color name="syntax_keyword">#D8A3EC</color>
+    <color name="syntax_comment">#8A9993</color>
+    <color name="syntax_heading">#6FD6BC</color>
+</resources>

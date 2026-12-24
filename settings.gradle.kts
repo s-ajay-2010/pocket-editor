@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "pocket-editor"
 include(":core")
+include(":app")

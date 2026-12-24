@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pocket Editor</string>
+    <string name="untitled">Untitled</string>
+    <string name="editor_hint">Start typing, or open a file from the menu</string>
+
+    <string name="new_file">New</string>
+    <string name="open">Open…</string>
+    <string name="recent">Recent files</string>
+    <string name="save">Save</string>
+    <string name="save_as">Save as…</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
+    <string name="find">Find and replace</string>
+    <string name="go_to_line">Go to line…</string>
+    <string name="language">Language…</string>
+    <string name="share">Share text</string>
+    <string name="view">View</string>
+    <string name="word_wrap">Wrap long lines</string>
+    <string name="text_larger">Larger text</string>
+    <string name="text_smaller">Smaller text</string>
+    <string name="indent_four">Indent with 4 spaces</string>
+
+    <string name="json">JSON</string>
+    <string name="json_format">Format</string>
+    <string name="json_minify">Minify</string>
+    <string name="json_sort">Format and sort keys</string>
+    <string name="json_tree">Tree view</string>
+    <string name="json_text">Text view</string>
+    <string name="json_valid">Valid JSON</string>
+    <string name="json_error">Line %1$d: %2$s</string>
+
+    <string name="find_hint">Find</string>
+    <string name="replace_hint">Replace with</string>
+    <string name="match_case">Match case</string>
+    <string name="regex">Regex</string>
+    <string name="previous_match">Previous match</string>
+    <string name="next_match">Next match</string>
+    <string name="close">Close</string>
+    <string name="replace">Replace</string>
+    <string name="replace_all">Replace all</string>
+    <string name="match_position">%1$d of %2$d</string>
+    <string name="no_matches">No matches</string>
+    <string name="bad_regex">Invalid pattern</string>
+
+    <string name="position">Ln %1$d, Col %2$d</string>
+    <string name="line_range">Line, 1 to %1$d</string>
+    <string name="go">Go</string>
+
+    <string name="unsaved_title">Save changes to %1$s?</string>
+    <string name="discard">Discard</string>
+    <string name="cancel">Cancel</string>
+    <string name="saved">Saved</string>
+    <string name="saved_as_utf8">Saved as UTF-8, because some characters don\'t fit the original encoding</string>
+    <string name="save_failed">Couldn\'t save. Try Save as to choose another place.</string>
+    <string name="open_failed">Couldn\'t open the file. It may have been moved or deleted.</string>
+    <string name="open_binary">This isn\'t a text file</string>
+    <string name="too_large">Files over %1$d MB can\'t be opened</string>
+    <string name="no_recent">No recent files</string>
+    <string name="share_too_large">Too long to share as text</string>
+
+    <string name="edit_value">Edit value</string>
+    <string name="edit_value_hint">Any JSON value, with text in double quotes</string>
+    <string name="apply">Apply</string>
+    <string name="copy_value">Copy value</string>
+    <string name="copy_path">Copy path</string>
+    <string name="show_in_text">Show in text</string>
+    <string name="root">root</string>
+    <plurals name="items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="replaced">
+        <item quantity="one">Replaced %d match</item>
+        <item quantity="other">Replaced %d matches</item>
+    </plurals>
+</resources>
